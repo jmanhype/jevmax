@@ -155,3 +155,6 @@ Scans: keyword 50 (est 7101) / comfrt 25 (est 6873) / goodell 0 / neyoa 0 / luca
 ## 2026-11-23
 
 **SCAN FAILED — no snapshot taken.** Agent-side tool-dispatch malfunction: ads_library_search could not be invoked this run (not a Meta auth error). Baseline 2026-09-20 is 64d old — the 60d verdict is NOT lost; it only requires a new scan any day from 2026-11-19 onward. Retry: manual re-run or the 2026-11-30 cron.
+## 2026-12-14
+
+**SCAN FAILED — no snapshot taken.** Same agent-side tool-dispatch malfunction as 2026-11-23: ads_library_search unreachable from the session (all other tools fine; not a Meta auth error). Run-gap now: 11-23 failed, 11-30 + 12-07 never fired, 12-14 failed — 4 consecutive missed scans. Baseline 2026-09-20 is 85d old and SAFE on disk + GitHub; verdict still deliverable on the first successful scan (any day). ACTION NEEDED: meta-ads MCP server appears disconnected from the agent environment since mid-Nov — check /mcp config or restart the session so it reconnects.
