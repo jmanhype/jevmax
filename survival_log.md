@@ -158,3 +158,6 @@ Scans: keyword 50 (est 7101) / comfrt 25 (est 6873) / goodell 0 / neyoa 0 / luca
 ## 2026-12-14
 
 **SCAN FAILED — no snapshot taken.** Same agent-side tool-dispatch malfunction as 2026-11-23: ads_library_search unreachable from the session (all other tools fine; not a Meta auth error). Run-gap now: 11-23 failed, 11-30 + 12-07 never fired, 12-14 failed — 4 consecutive missed scans. Baseline 2026-09-20 is 85d old and SAFE on disk + GitHub; verdict still deliverable on the first successful scan (any day). ACTION NEEDED: meta-ads MCP server appears disconnected from the agent environment since mid-Nov — check /mcp config or restart the session so it reconnects.
+## 2026-12-21
+
+**SCAN FAILED — 3rd consecutive miss.** meta-ads MCP still unreachable from the session (dispatch probe emitted wrong tool 3x). Browser-fallback (ego-browser) evaluated: CLI not installed; installing new tooling + possible Facebook login mid-cron is not an autonomous action — needs Jay's go. Baseline + 8 snapshots remain SAFE on disk + GitHub (last good: 2026-11-16). Verdict deliverable on first successful scan any day. UNBLOCK OPTIONS: (a) reconnect meta-ads MCP (check /mcp), (b) say 'go browser' and I install ego-lite + scan via the public Ad Library UI (may need your Facebook login once — your hands, per standing rule).
