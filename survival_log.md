@@ -161,3 +161,28 @@ Scans: keyword 50 (est 7101) / comfrt 25 (est 6873) / goodell 0 / neyoa 0 / luca
 ## 2026-12-21
 
 **SCAN FAILED — 3rd consecutive miss.** meta-ads MCP still unreachable from the session (dispatch probe emitted wrong tool 3x). Browser-fallback (ego-browser) evaluated: CLI not installed; installing new tooling + possible Facebook login mid-cron is not an autonomous action — needs Jay's go. Baseline + 8 snapshots remain SAFE on disk + GitHub (last good: 2026-11-16). Verdict deliverable on first successful scan any day. UNBLOCK OPTIONS: (a) reconnect meta-ads MCP (check /mcp), (b) say 'go browser' and I install ego-lite + scan via the public Ad Library UI (may need your Facebook login once — your hands, per standing rule).
+
+## 2026-12-28 — INTERIM VERDICT from stored data (no new scan possible)
+
+```
+8 snapshot(s), 2026-09-20 .. 2026-11-16; newest has 75 live IDs
+SURVIVAL (live 57+ days, baseline vs newest snapshot): 0/496 overall (0%)
+  baseline 2026-09-20  n=103  alive=0    0%
+  baseline 2026-09-21  n=81   alive=0    0%
+  baseline 2026-09-28  n=80   alive=0    0%
+  baseline 2026-10-05  n=78   alive=0    0%
+  baseline 2026-10-12  n=79   alive=0    0%
+  baseline 2026-10-26  n=75   alive=0    0%
+
+BY HOOK (tagged at baseline only):
+  direct_offer     n=44   0%
+  curiosity_claim  n=18   0%
+  (untagged)       n=12   0%
+
+BY OFFER (tagged at baseline only):
+  other_product    n=53   0%
+  (untagged)       n=12   0%
+  saas_subscription n=9    0%
+```
+
+**INTERIM READ (57d): 0/496 — not one ad ID from any Sep-Oct baseline appears in the newest (Nov 16) snapshot.** CAVEAT: this is an UPPER-BOUND-flavored number, not clean survival — the newest-first capture window is churn-dominated (1-day overlap was only ~36%; est. totals grew 5.8k→7.1k), so 0% conflates true death with window eviction. **METHODOLOGY FINDING: the newest-first capture method saturates at long horizons and cannot answer the 60-day survival question it was built for.** The clean fix (already flagged as TODO in October): survival.py v2 should RECHECK each baseline ad ID individually via its ads/library/?id= snapshot URL (read-only, no tokens) instead of relying on the keyword window. That fix — and the verdict itself — still requires reconnecting the meta-ads MCP server.
